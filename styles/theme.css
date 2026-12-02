@@ -1,0 +1,227 @@
+/*
+ * SF2e Void UI. Every rule is gated on <html data-sf2e-theme>, set by scripts/main.js.
+ * Foundry loads module CSS after the core and system cascade layers, so plain
+ * declarations win without !important (which would invert layer order and lose).
+ */
+
+/* ---------- Palettes ---------- */
+/* --sft-primary backs header bars under white text and is also used as text on panels:
+   each one is picked to clear ~4:1 contrast in both roles. */
+
+html[data-sf2e-theme="void"] {
+    --sft-bg: #06080d;
+    --sft-panel: #0d131c;
+    --sft-raised: #152030;
+    --sft-border: #22384d;
+    --sft-text: #d6e4f0;
+    --sft-dim: #8396ab;
+    --sft-accent: #2fd6ea;
+    --sft-accent-2: #7c5cff;
+    --sft-primary: #1a8aa3;
+}
+
+html[data-sf2e-theme="nebula"] {
+    --sft-bg: #0a0614;
+    --sft-panel: #130c22;
+    --sft-raised: #1d1432;
+    --sft-border: #3a2958;
+    --sft-text: #e8ddf7;
+    --sft-dim: #a092bb;
+    --sft-accent: #ff4fd8;
+    --sft-accent-2: #8a6bff;
+    --sft-primary: #c254b2;
+}
+
+html[data-sf2e-theme="hazard"] {
+    --sft-bg: #0a0805;
+    --sft-panel: #15110a;
+    --sft-raised: #211a10;
+    --sft-border: #45361d;
+    --sft-text: #f2e4c6;
+    --sft-dim: #ac9b7d;
+    --sft-accent: #ffb02e;
+    --sft-accent-2: #ff5d3a;
+    --sft-primary: #b06d12;
+}
+
+html[data-sf2e-theme="slate"] {
+    --sft-bg: #1a1e24;
+    --sft-panel: #222830;
+    --sft-raised: #2b333d;
+    --sft-border: #3c4754;
+    --sft-text: #e3e8ee;
+    --sft-dim: #a0abb7;
+    --sft-accent: #6cb6ff;
+    --sft-accent-2: #a98bf0;
+    --sft-primary: #5089c6;
+}
+
+/* ---------- Variables ---------- */
+/* Re-declared on every themed element because core and the system re-declare their own there. */
+
+html[data-sf2e-theme],
+html[data-sf2e-theme] body,
+html[data-sf2e-theme] :is(.app, .application, .themed) {
+    color-scheme: dark;
+
+    /* Foundry core palette: its dark UI and orange accent are built from these */
+    --color-cool-3: var(--sft-raised);
+    --color-cool-4: var(--sft-panel);
+    --color-cool-5: var(--sft-bg);
+    --color-cool-5-25: rgb(from var(--sft-bg) r g b / 0.25);
+    --color-cool-5-50: rgb(from var(--sft-bg) r g b / 0.5);
+    --color-cool-5-75: rgb(from var(--sft-bg) r g b / 0.75);
+    --color-cool-5-90: rgb(from var(--sft-bg) r g b / 0.9);
+    --color-warm-1: var(--sft-accent);
+    --color-warm-2: var(--sft-accent);
+    --color-warm-3: var(--sft-accent-2);
+
+    /* Foundry core semantic colours */
+    --background: rgb(from var(--sft-panel) r g b / 0.97);
+    --color-header-background: rgb(from var(--sft-bg) r g b / 0.92);
+    --color-text-primary: var(--sft-text);
+    --color-text-secondary: var(--sft-dim);
+    --color-text-subtle: rgb(from var(--sft-dim) r g b / 0.8);
+    --color-text-emphatic: #fff;
+    --color-text-hyperlink: var(--sft-accent);
+    --color-text-dark-primary: var(--sft-text);
+    --color-text-dark-secondary: var(--sft-dim);
+    --color-text-dark-inactive: var(--sft-dim);
+    --color-text-dark-1: var(--sft-text);
+    --color-text-dark-2: var(--sft-text);
+    --color-text-dark-3: var(--sft-dim);
+    --color-text-dark-4: var(--sft-dim);
+    --color-border: var(--sft-border);
+    --color-border-dark: var(--sft-border);
+    --color-border-dark-1: var(--sft-border);
+    --color-border-light-2: var(--sft-border);
+    --color-border-light-primary: var(--sft-border);
+    --color-border-light-tertiary: var(--sft-border);
+    --color-border-highlight: var(--sft-accent);
+    --color-fieldset-border: var(--sft-border);
+    --color-shadow-primary: var(--sft-accent);
+    --color-shadow-highlight: var(--sft-accent);
+    --color-hover-bg: rgb(from var(--sft-accent) r g b / 0.12);
+    --color-scrollbar: var(--sft-border);
+    --input-background-color: rgb(from var(--sft-bg) r g b / 0.6);
+    --input-border-color: var(--sft-border);
+    --input-text-color: var(--sft-text);
+    --input-placeholder-color: var(--sft-dim);
+    --input-focus-outline-color: var(--sft-accent);
+    --button-background-color: rgb(from var(--sft-accent) r g b / 0.08);
+    --button-border-color: var(--sft-border);
+    --button-text-color: var(--sft-text);
+    --button-hover-background-color: rgb(from var(--sft-accent) r g b / 0.2);
+    --button-hover-border-color: var(--sft-accent);
+    --button-hover-text-color: #fff;
+    --button-focus-outline-color: var(--sft-accent);
+    --content-link-background: rgb(from var(--sft-accent) r g b / 0.1);
+    --content-link-border-color: rgb(from var(--sft-accent) r g b / 0.35);
+    --content-link-text-color: var(--sft-text);
+    --content-link-icon-color: var(--sft-accent);
+    --table-header-bg-color: var(--sft-raised);
+    --table-row-color-odd: rgb(from var(--sft-text) r g b / 0.03);
+    --table-row-color-even: transparent;
+    --table-row-color-highlight: rgb(from var(--sft-accent) r g b / 0.12);
+
+    /* SF2e / PF2e system tokens. SF2e 1.7.x bakes the shade variants in as fixed hex, so set them too */
+    --color-pf-primary: var(--sft-primary);
+    --color-pf-primary-dark: hsl(from var(--sft-primary) h s calc(l - 5));
+    --color-pf-primary-darker: hsl(from var(--sft-primary) h s calc(l - 10));
+    --color-pf-primary-light: hsl(from var(--sft-primary) h s calc(l + 5));
+    --color-pf-primary-lighter: hsl(from var(--sft-primary) h s calc(l + 10));
+    --color-pf-secondary: var(--sft-accent-2);
+    --color-pf-secondary-dark: hsl(from var(--sft-accent-2) h s calc(l - 10));
+    --color-pf-secondary-light: hsl(from var(--sft-accent-2) h s calc(l + 10));
+    --color-pf-secondary-lighter: hsl(from var(--sft-accent-2) h s calc(l + 20));
+    --color-pf-tertiary: var(--sft-accent);
+    --color-pf-tertiary-dark: hsl(from var(--sft-accent) h s calc(l - 10));
+    --color-pf-tertiary-darker: hsl(from var(--sft-accent) h s calc(l - 20));
+    --color-pf-tertiary-light: hsl(from var(--sft-accent) h s calc(l + 10));
+    --color-pf-alternate: color-mix(in srgb, var(--sft-accent-2) 30%, var(--sft-raised));
+    --color-pf-alternate-light: color-mix(in srgb, var(--sft-accent-2) 45%, var(--sft-raised));
+    --color-pf-alternate-dark: var(--sft-raised);
+    --color-pf-alternate-darker: var(--sft-panel);
+    --bg: var(--sft-panel);
+    --bg-dark: var(--sft-raised);
+    --sub: var(--sft-dim);
+    --text-dark: var(--sft-text);
+    --color-text-tertiary: var(--sft-dim);
+    --color-text-dark-input: var(--sft-text);
+    --tag-color: var(--sft-dim);
+    --color-border-divider: var(--sft-border);
+    --color-border-dark-input: var(--sft-border);
+    --color-border-book: var(--sft-border);
+    --color-bg-trait: color-mix(in srgb, var(--sft-accent) 22%, var(--sft-panel));
+    --color-border-trait: var(--sft-accent);
+    --visibility-gm-bg: var(--sft-raised);
+    /* Frame tokens below only exist in SF2e after 1.7.1; earlier versions hard-code these frames */
+    --pf-text-glow: 0 0 4px var(--sft-accent);
+    --pf-shadow-frame-icon: 0 0 0 1px var(--sft-accent), 0 0 0 2px var(--sft-border);
+    --pf-shadow-frame-gold: 0 0 0 1px var(--sft-border), 0 0 0 2px var(--sft-accent), 0 0 0 3px var(--sft-border);
+    --pf-shadow-frame-gold-inset:
+        inset 0 0 0 1px var(--sft-border), inset 0 0 0 2px var(--sft-accent), inset 0 0 0 3px var(--sft-border),
+        0 0 20px rgb(0 0 0 / 0.8);
+    --pf-shadow-frame-brown:
+        0 0 0 1px var(--sft-border), 0 0 0 2px var(--sft-bg), 0 0 0 3px var(--sft-accent),
+        0 0 10px rgb(from var(--sft-accent) r g b / 0.4);
+}
+
+/* ---------- Sheet surfaces (the system paints these with paper textures) ---------- */
+
+html[data-sf2e-theme] {
+    /* Faint holo-grid over a glow from the top edge */
+    --sft-surface:
+        repeating-linear-gradient(0deg, rgb(from var(--sft-accent) r g b / 0.035) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgb(from var(--sft-accent) r g b / 0.035) 0 1px, transparent 1px 28px),
+        radial-gradient(ellipse 120% 60% at 50% 0%, rgb(from var(--sft-accent-2) r g b / 0.2), transparent 70%),
+        linear-gradient(var(--sft-panel), var(--sft-bg));
+}
+
+html[data-sf2e-theme] :is(
+    .app.actor.sheet .crb-style,
+    .crb-style.sheet .window-content,
+    .app.sheet:is(.army, .familiar, .party, .kingdom) form,
+    .app.actor.sheet.attack-popout section.window-content
+) {
+    background: var(--sft-surface);
+    background-attachment: local;
+}
+
+html[data-sf2e-theme] .app.sheet:is(.army, .hazard, .party, .kingdom) form > header {
+    background: linear-gradient(90deg, rgb(from var(--sft-accent-2) r g b / 0.45), rgb(from var(--sft-accent) r g b / 0.15));
+}
+
+html[data-sf2e-theme] .app.actor.sheet:is(.character, .vehicle) .crb-style aside {
+    background: linear-gradient(rgb(from var(--sft-raised) r g b / 0.9), rgb(from var(--sft-bg) r g b / 0.95));
+    box-shadow: inset -1px 0 0 rgb(from var(--sft-accent) r g b / 0.4);
+}
+
+/* Item-image hover overlay is hard-coded #f1eee9, which light text can't sit on */
+html[data-sf2e-theme] .app.actor.sheet .item-image:hover i {
+    background: var(--sft-raised);
+}
+
+/* ---------- Window chrome and chat ---------- */
+
+html[data-sf2e-theme] :is(.application, .app):has(> .window-header) {
+    box-shadow:
+        0 0 0 1px rgb(from var(--sft-accent) r g b / 0.35),
+        0 0 24px rgb(from var(--sft-accent) r g b / 0.12),
+        0 12px 32px rgb(0 0 0 / 0.6);
+}
+
+html[data-sf2e-theme] .window-header {
+    background: linear-gradient(90deg, rgb(from var(--sft-accent-2) r g b / 0.35), rgb(from var(--sft-bg) r g b / 0.9) 70%);
+    border-bottom: 1px solid rgb(from var(--sft-accent) r g b / 0.4);
+}
+
+/* Whispers and blind rolls keep the system's own tint */
+html[data-sf2e-theme] .chat-message:not(.whisper, .blind) {
+    background: rgb(from var(--sft-panel) r g b / 0.85);
+    box-shadow: inset 3px 0 0 var(--sft-accent);
+}
+
+html[data-sf2e-theme] ::selection {
+    background: rgb(from var(--sft-accent) r g b / 0.35);
+}
