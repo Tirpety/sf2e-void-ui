@@ -123,6 +123,8 @@ html[data-sf2e-theme] :is(.app, .application, .themed) {
     --content-link-border-color: rgb(from var(--sft-accent) r g b / 0.35);
     --content-link-text-color: var(--sft-text);
     --content-link-icon-color: var(--sft-accent);
+    --color-whisper-roll-background: color-mix(in srgb, var(--sft-accent-2) 16%, var(--sft-panel));
+    --color-blind-roll-background: color-mix(in srgb, var(--sft-accent-2) 28%, var(--sft-panel));
     --table-header-bg-color: var(--sft-raised);
     --table-row-color-odd: rgb(from var(--sft-text) r g b / 0.03);
     --table-row-color-even: transparent;
@@ -200,6 +202,21 @@ html[data-sf2e-theme] :is(
     background-attachment: local;
 }
 
+/* Legacy (AppV1) windows, e.g. item sheets and many module dialogs: core paints a denim frame
+   and a parchment body under what is now light text */
+html[data-sf2e-theme] .app.window-app {
+    background: var(--sft-panel);
+}
+
+html[data-sf2e-theme] .app.window-app > .window-content {
+    background: var(--sft-surface);
+}
+
+/* Core's legacy content-link/inline-roll chips inside .app are hard-coded #DDD */
+html[data-sf2e-theme] .app :is(a.content-link, a.inline-roll:not(.blindroll, .gmroll, .selfroll)) {
+    background: var(--content-link-background);
+}
+
 html[data-sf2e-theme] .app.sheet:is(.army, .hazard, .party, .kingdom) form > header {
     background: linear-gradient(90deg, rgb(from var(--sft-accent-2) r g b / 0.45), rgb(from var(--sft-accent) r g b / 0.15));
 }
@@ -227,9 +244,60 @@ html[data-sf2e-theme] .app.sheet.party nav.sub-nav a:not(.active, :hover) {
     color: var(--sft-dim);
 }
 
-/* PF2e Workbench colours item names by rarity with PF2e's rarity shades, made for paper.
-   Re-declared on the tagged element itself so rarity trait tags elsewhere keep theirs. */
-html[data-sf2e-theme] [class*="xdy-pf2e-workbench-rarity-"] {
+/* NPC spellcasting DC/attack and rank-slot inputs use --text-light (paper) as their background */
+html[data-sf2e-theme] .app.actor.npc.sheet .spellcasting-entry :is(.header .inline-field :is(.attack-input, .dc-input), .spell-level-header input) {
+    background: rgb(from var(--sft-bg) r g b / 0.6);
+    color: var(--sft-text);
+}
+
+/* Loot "Distribute Coins" sits on the tertiary colour, a bright accent here */
+html[data-sf2e-theme] .app.sheet.actor.loot .loot-distribution button {
+    color: var(--sft-bg);
+}
+
+/* Party member bulk footers use --sub as text; --sub is a tag background here */
+html[data-sf2e-theme] .app.sheet.party .box footer {
+    color: var(--sft-dim);
+}
+
+/* Text the system sets in the darkest primary/alternate shades, which are background shades here */
+html[data-sf2e-theme] :is(.app.actor.npc.sheet form a.roll:not(.inline-roll), .app.sheet.hazard .sidebar a.rollable) {
+    color: var(--sft-accent);
+}
+
+html[data-sf2e-theme] :is(.app.actor.npc.sheet form a.roll:not(.inline-roll), .app.sheet.hazard .sidebar a.rollable):hover {
+    color: var(--sft-text);
+}
+
+html[data-sf2e-theme] .addendum {
+    color: var(--sft-dim);
+}
+
+/* Party/kingdom tags and the party AC use the proficiency colours as text; elsewhere
+   (character .pf-rank) they back white text, so they're only lightened here */
+html[data-sf2e-theme] .app.sheet:is(.party, .kingdom) .tag-light:not(.perception) {
+    border-color: oklch(from var(--tag-color) 0.8 c h);
+    color: oklch(from var(--tag-color) 0.8 c h);
+}
+
+html[data-sf2e-theme] .app.sheet.party [data-tab=overview] .member > .data .main-stats .ac .value {
+    color: oklch(from var(--color-proficiency-trained) 0.8 c h);
+}
+
+/* Read-only vehicle HP is the tertiary colour on the primary gradient */
+html[data-sf2e-theme] .app.actor.sheet.vehicle .crb-style aside .current-hp input:read-only {
+    color: var(--text-light);
+}
+
+/* Item-sheet fields are painted rgba(255,255,255,0.5), which turns grey under light text */
+html[data-sf2e-theme] .app.pf2e.item.sheet form .sheet-content :is(input:is([type=number], [type=text]), select):not(.frequency input) {
+    background: var(--input-background-color);
+}
+
+/* PF2e Workbench (and the system's inventory list) colour item names by rarity with PF2e's
+   rarity shades, made for paper. Re-declared on the named element itself so rarity trait
+   tags elsewhere keep theirs. */
+html[data-sf2e-theme] :is([class*="xdy-pf2e-workbench-rarity-"], .item-name h4[class*="rarity-"]) {
     --color-rarity-common: var(--sft-text);
     --color-rarity-uncommon: oklch(from #98513d 0.78 c h);
     --color-rarity-rare: oklch(from #002664 0.78 c h);
