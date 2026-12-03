@@ -5,8 +5,8 @@
  */
 
 /* ---------- Palettes ---------- */
-/* --sft-primary backs header bars under white text and is also used as text on panels:
-   each one is picked to clear ~4:1 contrast in both roles. */
+/* --sft-primary and --sft-secondary back header bars and tags under white text and are also
+   used as text on panels: each is picked to clear ~3.5:1 contrast or better in both roles. */
 
 html[data-sf2e-theme="void"] {
     --sft-bg: #06080d;
@@ -18,6 +18,7 @@ html[data-sf2e-theme="void"] {
     --sft-accent: #2fd6ea;
     --sft-accent-2: #7c5cff;
     --sft-primary: #1a8aa3;
+    --sft-secondary: #7857ff;
 }
 
 html[data-sf2e-theme="nebula"] {
@@ -30,6 +31,7 @@ html[data-sf2e-theme="nebula"] {
     --sft-accent: #ff4fd8;
     --sft-accent-2: #8a6bff;
     --sft-primary: #c254b2;
+    --sft-secondary: #7a57ff;
 }
 
 html[data-sf2e-theme="hazard"] {
@@ -42,6 +44,7 @@ html[data-sf2e-theme="hazard"] {
     --sft-accent: #ffb02e;
     --sft-accent-2: #ff5d3a;
     --sft-primary: #b06d12;
+    --sft-secondary: #e62900;
 }
 
 html[data-sf2e-theme="slate"] {
@@ -54,6 +57,7 @@ html[data-sf2e-theme="slate"] {
     --sft-accent: #6cb6ff;
     --sft-accent-2: #a98bf0;
     --sft-primary: #5089c6;
+    --sft-secondary: #8d65eb;
 }
 
 /* ---------- Variables ---------- */
@@ -130,21 +134,24 @@ html[data-sf2e-theme] :is(.app, .application, .themed) {
     --color-pf-primary-darker: hsl(from var(--sft-primary) h s calc(l - 10));
     --color-pf-primary-light: hsl(from var(--sft-primary) h s calc(l + 5));
     --color-pf-primary-lighter: hsl(from var(--sft-primary) h s calc(l + 10));
-    --color-pf-secondary: var(--sft-accent-2);
-    --color-pf-secondary-dark: hsl(from var(--sft-accent-2) h s calc(l - 10));
-    --color-pf-secondary-light: hsl(from var(--sft-accent-2) h s calc(l + 10));
-    --color-pf-secondary-lighter: hsl(from var(--sft-accent-2) h s calc(l + 20));
+    --color-pf-secondary: var(--sft-secondary);
+    --color-pf-secondary-dark: hsl(from var(--sft-secondary) h s calc(l - 10));
+    --color-pf-secondary-light: hsl(from var(--sft-secondary) h s calc(l + 10));
+    --color-pf-secondary-lighter: hsl(from var(--sft-secondary) h s calc(l + 20));
     --color-pf-tertiary: var(--sft-accent);
     --color-pf-tertiary-dark: hsl(from var(--sft-accent) h s calc(l - 10));
     --color-pf-tertiary-darker: hsl(from var(--sft-accent) h s calc(l - 20));
     --color-pf-tertiary-light: hsl(from var(--sft-accent) h s calc(l + 10));
+    /* alternate is mostly a background under light text; alternate-dark is mostly text (speed labels) */
     --color-pf-alternate: color-mix(in srgb, var(--sft-accent-2) 30%, var(--sft-raised));
     --color-pf-alternate-light: color-mix(in srgb, var(--sft-accent-2) 45%, var(--sft-raised));
-    --color-pf-alternate-dark: var(--sft-raised);
-    --color-pf-alternate-darker: var(--sft-panel);
+    --color-pf-alternate-dark: var(--sft-dim);
+    --color-pf-alternate-darker: var(--sft-border);
+    --color-pf-inventory-header-bg: color-mix(in srgb, var(--sft-accent-2) 28%, var(--sft-raised));
     --bg: var(--sft-panel);
     --bg-dark: var(--sft-raised);
-    --sub: var(--sft-dim);
+    --sub: var(--sft-border);
+    --sidebar-label: color-mix(in srgb, var(--sft-accent) 15%, #fff);
     --text-dark: var(--sft-text);
     --color-text-tertiary: var(--sft-dim);
     --color-text-dark-input: var(--sft-text);
@@ -155,6 +162,11 @@ html[data-sf2e-theme] :is(.app, .application, .themed) {
     --color-bg-trait: color-mix(in srgb, var(--sft-accent) 22%, var(--sft-panel));
     --color-border-trait: var(--sft-accent);
     --visibility-gm-bg: var(--sft-raised);
+    /* Degree-of-success words ("Hit", "Critical Failure") default to pure blue/green/red, made for paper */
+    --color-pf-text-critical-success: #5ee08a;
+    --color-pf-text-success: #6cb6ff;
+    --color-pf-text-failure: #ff9259;
+    --color-pf-text-critical-failure: #ff5c5c;
     /* Frame tokens below only exist in SF2e after 1.7.1; earlier versions hard-code these frames */
     --pf-text-glow: 0 0 4px var(--sft-accent);
     --pf-shadow-frame-icon: 0 0 0 1px var(--sft-accent), 0 0 0 2px var(--sft-border);
@@ -202,6 +214,50 @@ html[data-sf2e-theme] .app.actor.sheet .item-image:hover i {
     background: var(--sft-raised);
 }
 
+/* Sidebar "Modifiers"/"Edit" buttons are hard-coded near-white */
+html[data-sf2e-theme] .app.actor.sheet .crb-style aside :is(.sidebar header button, .modifiers_button) {
+    background: rgb(from var(--sft-bg) r g b / 0.55);
+    box-shadow: inset 0 0 0 1px rgb(from var(--sft-accent) r g b / 0.4);
+    color: var(--sft-accent);
+}
+
+/* Inactive sub-tabs (Encounter/Exploration, Rituals...) use the alternate colour, a background shade here */
+html[data-sf2e-theme] .app.sheet form.crb-style nav.sub-nav a:not(.active, :hover),
+html[data-sf2e-theme] .app.sheet.party nav.sub-nav a:not(.active, :hover) {
+    color: var(--sft-dim);
+}
+
+/* PF2e Workbench colours item names by rarity with PF2e's rarity shades, made for paper.
+   Re-declared on the tagged element itself so rarity trait tags elsewhere keep theirs. */
+html[data-sf2e-theme] [class*="xdy-pf2e-workbench-rarity-"] {
+    --color-rarity-common: var(--sft-text);
+    --color-rarity-uncommon: oklch(from #98513d 0.78 c h);
+    --color-rarity-rare: oklch(from #002664 0.78 c h);
+    --color-rarity-unique: oklch(from #54166e 0.78 c h);
+}
+
+/* Damage-type colours are darkened for paper and declared on each .damage element:
+   lift every type to the same light tone there. Icons use the border colour. */
+html[data-sf2e-theme] .damage {
+    --color-text-physical: oklch(from #3c3c3c 0.82 c h); --color-border-physical: var(--color-text-physical);
+    --color-text-acid: oklch(from #007300 0.8 c h); --color-border-acid: var(--color-text-acid);
+    --color-text-bleed: oklch(from #99001a 0.8 c h); --color-border-bleed: var(--color-text-bleed);
+    --color-text-chaotic: oklch(from #a600a6 0.8 c h); --color-border-chaotic: var(--color-text-chaotic);
+    --color-text-cold: oklch(from #2f2fa6 0.8 c h); --color-border-cold: var(--color-text-cold);
+    --color-text-electricity: oklch(from darkgoldenrod 0.82 c h); --color-border-electricity: var(--color-text-electricity);
+    --color-text-evil: oklch(from indigo 0.8 c h); --color-border-evil: var(--color-text-evil);
+    --color-text-fire: oklch(from #a62f00 0.8 c h); --color-border-fire: var(--color-text-fire);
+    --color-text-force: oklch(from #6300aa 0.8 c h); --color-border-force: var(--color-text-force);
+    --color-text-good: oklch(from #9d730a 0.82 c h); --color-border-good: var(--color-text-good);
+    --color-text-lawful: oklch(from #402600 0.8 c h); --color-border-lawful: var(--color-text-lawful);
+    --color-text-mental: oklch(from midnightblue 0.8 c h); --color-border-mental: var(--color-text-mental);
+    --color-text-poison: oklch(from #5b7332 0.82 c h); --color-border-poison: var(--color-text-poison);
+    --color-text-sonic: oklch(from darkcyan 0.82 c h); --color-border-sonic: var(--color-text-sonic);
+    --color-text-spirit: oklch(from #5a5585 0.8 c h); --color-border-spirit: var(--color-text-spirit);
+    --color-text-vitality: oklch(from #ffffe0 0.85 c h); --color-border-vitality: var(--color-text-vitality);
+    --color-text-void: oklch(from #00001f 0.78 c h); --color-border-void: var(--color-text-void);
+}
+
 /* ---------- Window chrome and chat ---------- */
 
 html[data-sf2e-theme] :is(.application, .app):has(> .window-header) {
@@ -216,9 +272,18 @@ html[data-sf2e-theme] .window-header {
     border-bottom: 1px solid rgb(from var(--sft-accent) r g b / 0.4);
 }
 
-/* Whispers and blind rolls keep the system's own tint */
-html[data-sf2e-theme] .chat-message:not(.whisper, .blind) {
-    background: rgb(from var(--sft-panel) r g b / 0.85);
+/* Core chat cards are always light paper with raw dark-palette text, so re-point both inside them */
+html[data-sf2e-theme] .chat-message {
+    --chat-message-background: rgb(from var(--sft-panel) r g b / 0.9);
+    --color-whisper-background: color-mix(in srgb, var(--sft-accent-2) 16%, var(--sft-panel));
+    --color-blind-background: color-mix(in srgb, var(--sft-accent-2) 28%, var(--sft-panel));
+    --color-emote-background: color-mix(in srgb, var(--sft-accent) 10%, var(--sft-panel));
+    --color-dark-1: var(--sft-text);
+    --color-dark-2: var(--sft-text);
+    --color-dark-3: var(--sft-dim);
+    --color-dark-4: var(--sft-dim);
+    --color-dark-5: var(--sft-dim);
+    --color-dark-6: var(--sft-dim);
     box-shadow: inset 3px 0 0 var(--sft-accent);
 }
 
