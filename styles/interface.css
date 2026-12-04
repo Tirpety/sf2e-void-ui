@@ -1,0 +1,183 @@
+/*
+ * SF2e Void UI: shared interface pieces so the HUD, sidebar, tooltips and windows all use the
+ * same glass panel, border and glow. Gated on <html data-sf2e-theme>; the display font on
+ * data-sft-font.
+ */
+
+@font-face {
+    font-family: "Oxanium";
+    src: url("../fonts/Oxanium.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+/* ---------- Shared tokens ---------- */
+
+html[data-sf2e-theme] {
+    --sft-glass: rgb(from var(--sft-panel) r g b / 0.88);
+    --sft-glass-border: rgb(from var(--sft-accent) r g b / 0.3);
+    --sft-glow: 0 0 10px rgb(from var(--sft-accent) r g b / 0.35);
+    --sft-drop: 0 2px 8px rgb(0 0 0 / 0.7);
+    --sft-radius: 6px;
+    --sft-display: inherit;
+
+    scrollbar-color: var(--sft-border) transparent;
+}
+
+html[data-sf2e-theme][data-sft-font] {
+    --sft-display: "Oxanium", var(--font-sans, sans-serif);
+}
+
+/* HUD buttons (scene controls, sidebar tabs, hotbar page buttons, roll privacy) */
+html[data-sf2e-theme],
+html[data-sf2e-theme] .ui-control {
+    --control-bg-color: var(--sft-glass);
+    --control-border-color: var(--sft-border);
+    --control-icon-color: var(--sft-text);
+    --control-hover-bg-color: color-mix(in srgb, var(--sft-accent) 18%, var(--sft-panel));
+    --control-hover-border-color: var(--sft-accent);
+    --control-hover-icon-color: #fff;
+    --control-active-bg-color: color-mix(in srgb, var(--sft-accent) 30%, var(--sft-panel));
+    --control-active-border-color: var(--sft-accent);
+    --control-active-icon-color: #fff;
+    --control-button-bg-color: var(--sft-glass);
+    --control-button-border-color: var(--sft-border);
+    --control-button-hover-bg-color: color-mix(in srgb, var(--sft-accent) 18%, var(--sft-panel));
+    --control-button-hover-border-color: var(--sft-accent);
+    --toggle-bg-color: color-mix(in srgb, var(--sft-accent-2) 20%, var(--sft-panel));
+    --toggle-border-color: var(--sft-accent-2);
+    --toggle-active-bg-color: color-mix(in srgb, var(--sft-accent-2) 45%, var(--sft-panel));
+    --toggle-active-border-color: var(--sft-accent-2);
+    --toggle-icon-color: #fff;
+}
+
+html[data-sf2e-theme] .ui-control[aria-pressed="true"],
+html[data-sf2e-theme] .ui-control.active {
+    box-shadow: var(--sft-glow);
+}
+
+/* ---------- Display font ---------- */
+
+html[data-sf2e-theme][data-sft-font] :is(
+    .window-header .window-title,
+    .chat-message .message-sender,
+    .chat-message .flavor-text h4.action,
+    .chat-message .pf2e.chat-card .card-header :is(h3, h4),
+    .chat-message .dice-total,
+    .chat-message .sft-rolltype,
+    #tooltip h4,
+    .notification
+) {
+    font-family: var(--sft-display);
+}
+
+html[data-sf2e-theme][data-sft-font] .chat-message .dice-roll h4.dice-total {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Window chrome ---------- */
+
+html[data-sf2e-theme] .window-header .window-title {
+    letter-spacing: 0.03em;
+    color: #fff;
+    text-shadow: 0 0 6px rgb(from var(--sft-accent) r g b / 0.45);
+}
+
+html[data-sf2e-theme] .window-header :is(.header-control, button, a):hover {
+    color: var(--sft-accent);
+    text-shadow: 0 0 4px var(--sft-accent);
+}
+
+/* ---------- Tooltips and context menus ---------- */
+
+html[data-sf2e-theme] :is(#tooltip, .locked-tooltip) {
+    color: var(--sft-text);
+    background: var(--sft-glass);
+    border: 1px solid var(--sft-glass-border);
+    border-radius: var(--sft-radius);
+    box-shadow: var(--sft-glow), var(--sft-drop);
+    backdrop-filter: blur(6px);
+}
+
+html[data-sf2e-theme] #context-menu {
+    --text-color: var(--sft-text);
+    --hover-text-color: #fff;
+    --hover-entry-border: var(--sft-accent);
+    --hover-entry-background: rgb(from var(--sft-accent) r g b / 0.15);
+    color: var(--sft-text);
+    background: var(--sft-glass);
+    border: 1px solid var(--sft-glass-border);
+    border-radius: var(--sft-radius);
+    box-shadow: var(--sft-glow), var(--sft-drop);
+    backdrop-filter: blur(6px);
+}
+
+/* ---------- Notifications ---------- */
+
+html[data-sf2e-theme] #notifications .notification {
+    --sft-note: var(--sft-accent);
+    color: var(--sft-text);
+    background: var(--sft-glass);
+    border: 1px solid rgb(from var(--sft-note) r g b / 0.55);
+    border-left: 4px solid var(--sft-note);
+    border-radius: var(--sft-radius);
+    box-shadow: 0 0 10px rgb(from var(--sft-note) r g b / 0.3), var(--sft-drop);
+    backdrop-filter: blur(6px);
+}
+
+html[data-sf2e-theme] #notifications .notification.warning {
+    --sft-note: #ffb02e;
+}
+
+html[data-sf2e-theme] #notifications .notification.error {
+    --sft-note: #ff4d5e;
+}
+
+html[data-sf2e-theme] #notifications .notification.success {
+    --sft-note: #5ee08a;
+}
+
+/* ---------- Players list and hotbar ---------- */
+
+html[data-sf2e-theme] #players :is(#players-active, #players-inactive) {
+    background: var(--sft-glass);
+    border: 1px solid var(--sft-border);
+    border-radius: var(--sft-radius);
+    box-shadow: var(--sft-drop);
+    backdrop-filter: blur(4px);
+}
+
+html[data-sf2e-theme] #hotbar .slot {
+    border: 1px solid var(--sft-border);
+    border-radius: 4px;
+    background-color: var(--sft-glass);
+    box-shadow: var(--sft-drop);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+html[data-sf2e-theme] #hotbar .slot:hover {
+    border-color: var(--sft-accent);
+    box-shadow: var(--sft-glow), var(--sft-drop);
+}
+
+/* ---------- Sidebar ---------- */
+
+html[data-sf2e-theme] .sidebar-tab {
+    --sidebar-background: linear-gradient(180deg, rgb(from var(--sft-panel) r g b / 0.9), rgb(from var(--sft-bg) r g b / 0.92));
+    --sidebar-separator: 1px solid var(--sft-border);
+    --sidebar-entry-hover-bg: rgb(from var(--sft-accent) r g b / 0.1);
+}
+
+/* Active combatant in the tracker */
+html[data-sf2e-theme] #combat .combatant.active,
+html[data-sf2e-theme] .combat-sidebar .combatant.active {
+    background: linear-gradient(90deg, rgb(from var(--sft-accent) r g b / 0.22), transparent);
+    box-shadow: inset 3px 0 0 var(--sft-accent);
+}
+
+/* ---------- Forms ---------- */
+
+html[data-sf2e-theme] :is(input, select, textarea):focus-visible {
+    box-shadow: 0 0 6px rgb(from var(--sft-accent) r g b / 0.5);
+}
