@@ -1,0 +1,446 @@
+/*
+ * SF2e Void UI: holo chat cards. Inspired by Dorako UI's chat messages (MIT), rebuilt for the
+ * Void palettes. Gated on <html data-sf2e-theme data-sft-chat>; --sft-player is set per message
+ * by scripts/main.js from the author's user colour.
+ */
+
+/* ---------- Message shell ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message {
+    --sft-edge: var(--sft-player, var(--sft-accent));
+    --sft-edge-soft: rgb(from var(--sft-edge) r g b / 0.28);
+    --sft-hr: linear-gradient(90deg, transparent, rgb(from var(--sft-accent) r g b / 0.55) 20%, rgb(from var(--sft-accent) r g b / 0.55) 80%, transparent);
+    --chat-message-background: transparent;
+
+    position: relative;
+    padding: 6px 8px 10px;
+    border: 1px solid rgb(from var(--sft-edge) r g b / 0.45);
+    border-radius: 6px;
+    color: var(--sft-text);
+    background:
+        linear-gradient(180deg, var(--sft-edge-soft) 0, transparent 3.25rem),
+        linear-gradient(160deg, rgb(from var(--sft-raised) r g b / 0.96), rgb(from var(--sft-bg) r g b / 0.96));
+    box-shadow:
+        inset 0 1px 0 rgb(from var(--sft-edge) r g b / 0.65),
+        inset 0 0 18px rgb(0 0 0 / 0.55),
+        0 2px 6px rgb(0 0 0 / 0.55);
+}
+
+/* Corner brackets, a nod to HUD framing */
+html[data-sf2e-theme][data-sft-chat] .chat-message::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid rgb(from var(--sft-edge) r g b / 0.7);
+    border-bottom: 2px solid rgb(from var(--sft-edge) r g b / 0.7);
+    border-bottom-right-radius: 3px;
+    pointer-events: none;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message[data-sft-alliance="opposition"] {
+    --sft-edge: #ff4d5e;
+}
+
+/* Whispers and secrets: dashed frame in the second accent */
+html[data-sf2e-theme][data-sft-chat] .chat-message:is(.whisper, [data-sft-rolltype]) {
+    border-style: dashed;
+    border-color: rgb(from var(--sft-accent-2) r g b / 0.7);
+    background:
+        repeating-linear-gradient(-45deg, rgb(from var(--sft-accent-2) r g b / 0.05) 0 6px, transparent 6px 12px),
+        linear-gradient(180deg, var(--sft-edge-soft) 0, transparent 3.25rem),
+        linear-gradient(160deg, color-mix(in srgb, var(--sft-accent-2) 14%, var(--sft-raised)), rgb(from var(--sft-bg) r g b / 0.96));
+}
+
+/* Degree-of-success edge glow on checks and strikes */
+html[data-sf2e-theme][data-sft-chat] .chat-message:has(.degree-of-success .criticalSuccess, h4.dice-total.success) {
+    box-shadow:
+        inset 0 1px 0 rgb(from var(--sft-edge) r g b / 0.65),
+        inset 0 0 18px rgb(0 0 0 / 0.55),
+        0 0 0 1px rgb(from var(--color-pf-text-critical-success) r g b / 0.6),
+        0 0 12px rgb(from var(--color-pf-text-critical-success) r g b / 0.35);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message:has(.degree-of-success .criticalFailure, h4.dice-total.failure) {
+    box-shadow:
+        inset 0 1px 0 rgb(from var(--sft-edge) r g b / 0.65),
+        inset 0 0 18px rgb(0 0 0 / 0.55),
+        0 0 0 1px rgb(from var(--color-pf-text-critical-failure) r g b / 0.6),
+        0 0 12px rgb(from var(--color-pf-text-critical-failure) r g b / 0.35);
+}
+
+/* ---------- Header ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header {
+    color: var(--sft-dim);
+    align-items: center;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header.with-image {
+    grid-template:
+        "img name details" 1.375rem
+        "img user details" 1.25rem
+        "gap gap gap" 0.375rem
+        "whisper whisper whisper" min-content
+        "flavor flavor flavor" 1fr
+        / 3rem 1fr min-content;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header .portrait {
+    align-self: start;
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 0;
+    overflow: clip;
+    border-radius: 6px;
+    background: radial-gradient(circle at 50% 35%, rgb(from var(--sft-edge) r g b / 0.35), rgb(from var(--sft-bg) r g b / 0.9) 70%);
+    box-shadow:
+        0 0 0 1px rgb(from var(--sft-edge) r g b / 0.85),
+        0 0 0 3px rgb(from var(--sft-bg) r g b / 0.9),
+        0 0 10px rgb(from var(--sft-edge) r g b / 0.45);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header .portrait img {
+    width: 100%;
+    height: 100%;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header h4.message-sender {
+    color: #fff;
+    font-size: var(--font-size-15, 15px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 6px rgb(from var(--sft-edge) r g b / 0.55), 0 1px 1px #000;
+}
+
+/* Player name pill, tinted with the player's colour */
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header .user {
+    justify-self: start;
+    width: fit-content;
+    padding: 0 6px;
+    border-radius: 3px;
+    font-size: var(--font-size-11, 11px);
+    line-height: 1.35;
+    color: #fff;
+    background: color-mix(in srgb, var(--sft-edge) 32%, var(--sft-bg));
+    box-shadow: inset 0 0 0 1px rgb(from var(--sft-edge) r g b / 0.6);
+    text-shadow: 0 1px 1px #000;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header .message-metadata {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: start;
+    font-size: var(--font-size-11, 11px);
+    color: var(--sft-dim);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header .message-metadata :is(a, button) {
+    color: var(--sft-dim);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-header .message-metadata :is(a, button):hover {
+    color: var(--sft-accent);
+    text-shadow: 0 0 4px var(--sft-accent);
+}
+
+/* Whisper / GM only / Self / Secret badge added by scripts/main.js */
+html[data-sf2e-theme][data-sft-chat] .chat-message .sft-rolltype {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 5px;
+    border-radius: 3px;
+    font-size: var(--font-size-10, 10px);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    background: color-mix(in srgb, var(--sft-accent-2) 55%, var(--sft-bg));
+    box-shadow: inset 0 0 0 1px rgb(from var(--sft-accent-2) r g b / 0.9);
+}
+
+/* Secret reads as "classified": hazard stripes, so it never blends with a red accent */
+html[data-sf2e-theme][data-sft-chat] .chat-message .sft-rolltype.secret {
+    background: repeating-linear-gradient(-45deg, #b3122a 0 5px, #3a0710 5px 10px);
+    box-shadow: inset 0 0 0 1px #ff4d5e;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .sft-rolltype.self {
+    background: color-mix(in srgb, var(--sft-dim) 35%, var(--sft-bg));
+    box-shadow: inset 0 0 0 1px var(--sft-dim);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .whisper-to {
+    margin-top: 2px;
+    font-size: var(--font-size-11, 11px);
+    font-style: italic;
+    color: color-mix(in srgb, var(--sft-accent-2) 45%, var(--sft-text));
+}
+
+/* ---------- Flavor (check headers, modifiers, DCs) ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text {
+    color: var(--sft-text);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text h4.action {
+    margin: 4px 0 2px;
+    color: #fff;
+    letter-spacing: 0.03em;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text h4.action strong {
+    font-weight: 700;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text h4.action .subtitle {
+    color: var(--sft-dim);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text .tags.modifiers {
+    gap: 3px;
+    margin: 3px 0 4px;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text .tags.modifiers .tag {
+    border: none;
+    border-radius: 3px;
+    color: var(--sft-text);
+    background: rgb(from var(--sft-accent) r g b / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(from var(--sft-accent) r g b / 0.3);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text .tags.modifiers .tag[data-visibility="gm"] {
+    background: rgb(from var(--sft-accent-2) r g b / 0.18);
+    box-shadow: inset 0 0 0 1px rgb(from var(--sft-accent-2) r g b / 0.5);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .target-dc-result :is(.target-dc, .result) {
+    padding: 2px 6px;
+    border-left: 2px solid var(--sft-accent);
+    background: rgb(from var(--sft-bg) r g b / 0.55);
+    border-radius: 0 3px 3px 0;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .degree-of-success :is(.criticalSuccess, .success, .failure, .criticalFailure) {
+    font-weight: 700;
+    text-shadow: 0 0 6px currentColor;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .flavor-text ul.notes li {
+    padding-left: 6px;
+    border-left: 2px solid rgb(from var(--sft-accent-2) r g b / 0.7);
+}
+
+/* ---------- Dividers ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message hr:not(.vr) {
+    height: 1px;
+    margin: 6px -2px;
+    border: none;
+    background: var(--sft-hr);
+}
+
+/* ---------- Dice ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-roll .dice-flavor {
+    color: var(--sft-dim);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-roll .dice-formula {
+    font-family: var(--font-mono, monospace);
+    font-size: var(--font-size-12, 12px);
+    color: color-mix(in srgb, var(--sft-accent) 55%, var(--sft-text));
+    background: rgb(from var(--sft-bg) r g b / 0.7);
+    border: 1px solid var(--sft-border);
+    border-radius: 4px;
+    box-shadow: inset 0 0 8px rgb(0 0 0 / 0.6);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-roll h4.dice-total,
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-roll .dice-total {
+    color: #fff;
+    background:
+        linear-gradient(90deg, transparent, rgb(from var(--sft-accent) r g b / 0.14), transparent),
+        rgb(from var(--sft-bg) r g b / 0.75);
+    border: 1px solid rgb(from var(--sft-accent) r g b / 0.5);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgb(from var(--sft-accent) r g b / 0.25), inset 0 0 10px rgb(0 0 0 / 0.6);
+    text-shadow: 0 0 8px rgb(from var(--sft-accent) r g b / 0.8);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-roll :is(h4.dice-total, .dice-total):is(.critical, .success) {
+    color: var(--color-pf-text-critical-success);
+    border-color: var(--color-pf-text-critical-success);
+    box-shadow: 0 0 10px rgb(from var(--color-pf-text-critical-success) r g b / 0.45), inset 0 0 10px rgb(0 0 0 / 0.6);
+    text-shadow: 0 0 8px var(--color-pf-text-critical-success);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-roll :is(h4.dice-total, .dice-total):is(.fumble, .failure) {
+    color: var(--color-pf-text-critical-failure);
+    border-color: var(--color-pf-text-critical-failure);
+    box-shadow: 0 0 10px rgb(from var(--color-pf-text-critical-failure) r g b / 0.45), inset 0 0 10px rgb(0 0 0 / 0.6);
+    text-shadow: 0 0 8px var(--color-pf-text-critical-failure);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-tooltip {
+    background: rgb(from var(--sft-bg) r g b / 0.6);
+    border-radius: 4px;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-tooltip :is(.part-header, .part-total, .damage-type h3) {
+    border-color: var(--sft-border);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .dice-tooltip .dice-rolls .roll {
+    color: var(--sft-text);
+}
+
+/* ---------- Item, action and spell cards ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card .card-header {
+    border: none;
+    padding: 4px 0 2px;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card .card-header img {
+    border: none;
+    border-radius: 4px;
+    background: rgb(from var(--sft-bg) r g b / 0.8);
+    box-shadow: 0 0 0 1px rgb(from var(--sft-accent) r g b / 0.6), 0 0 6px rgb(from var(--sft-accent) r g b / 0.3);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card .card-header :is(h3, h4) {
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card .card-header h4:is(.level, .rank) {
+    color: var(--sft-accent);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card .tags {
+    border: none;
+    padding-top: 2px;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card .card-content {
+    padding-top: 5px;
+    background: var(--sft-hr) top / 100% 1px no-repeat;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message :is(.pf2e.chat-card .card-content, > .message-content > .description) {
+    color: var(--sft-text);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding-top: 5px;
+    border: none;
+    background: var(--sft-hr) top / 100% 1px no-repeat;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .pf2e.chat-card footer span {
+    padding: 0 5px;
+    border: none;
+    border-radius: 3px;
+    font-size: var(--font-size-11, 11px);
+    color: var(--sft-dim);
+    background: rgb(from var(--sft-bg) r g b / 0.6);
+    box-shadow: inset 0 0 0 1px var(--sft-border);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message > .message-content > .description.collapsed + .shadow,
+html[data-sf2e-theme][data-sft-chat] .chat-message > .message-content > .chat-card .card-content.collapsed + .shadow {
+    border-bottom-color: rgb(from var(--sft-accent) r g b / 0.35);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .addendum {
+    border: 1px solid rgb(from var(--sft-accent-2) r g b / 0.5);
+    border-image: none;
+    border-radius: 4px;
+    background: rgb(from var(--sft-accent-2) r g b / 0.1);
+}
+
+/* ---------- Buttons ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-content button {
+    --button-background-color: linear-gradient(180deg, rgb(from var(--sft-accent) r g b / 0.14), rgb(from var(--sft-accent) r g b / 0.04));
+    --button-hover-background-color: linear-gradient(180deg, rgb(from var(--sft-accent) r g b / 0.3), rgb(from var(--sft-accent) r g b / 0.12));
+    --button-border-color: rgb(from var(--sft-accent) r g b / 0.4);
+    --button-hover-border-color: var(--sft-accent);
+    --button-text-color: var(--sft-text);
+    --button-hover-text-color: #fff;
+    background: var(--button-background-color);
+    border: 1px solid var(--button-border-color);
+    border-radius: 4px;
+    color: var(--button-text-color);
+    text-shadow: 0 1px 1px #000;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-content button:hover:not(:disabled) {
+    background: var(--button-hover-background-color);
+    border-color: var(--button-hover-border-color);
+    color: var(--button-hover-text-color);
+    box-shadow: 0 0 8px rgb(from var(--sft-accent) r g b / 0.4);
+}
+
+/* Critical damage button reads as the big one */
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-content button[data-outcome="critical-success"] {
+    --button-border-color: rgb(from var(--sft-accent-2) r g b / 0.6);
+    --button-background-color: linear-gradient(180deg, rgb(from var(--sft-accent-2) r g b / 0.25), rgb(from var(--sft-accent-2) r g b / 0.08));
+}
+
+/* Apply-damage row: compact square buttons */
+html[data-sf2e-theme][data-sft-chat] .chat-message .damage-application {
+    gap: 3px;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .damage-application button {
+    text-shadow: none;
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .damage-application button > img {
+    filter: invert(1) brightness(0.9);
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-content .hidden-to-others {
+    background: rgb(from var(--sft-accent-2) r g b / 0.18);
+}
+
+/* ---------- Emotes and plain messages ---------- */
+
+html[data-sf2e-theme][data-sft-chat] .chat-message.emote > .message-content {
+    font-style: italic;
+    color: color-mix(in srgb, var(--sft-edge) 30%, var(--sft-text));
+}
+
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-content a.content-link,
+html[data-sf2e-theme][data-sft-chat] .chat-message .message-content a.inline-roll {
+    border-radius: 3px;
+}
+
+/* ---------- Chat input ---------- */
+
+html[data-sf2e-theme][data-sft-chat] #chat-message {
+    color: var(--sft-text);
+    background: linear-gradient(180deg, rgb(from var(--sft-raised) r g b / 0.92), rgb(from var(--sft-bg) r g b / 0.95));
+    border: 1px solid var(--sft-border);
+    border-radius: 6px;
+    box-shadow: inset 0 0 12px rgb(0 0 0 / 0.6);
+}
+
+html[data-sf2e-theme][data-sft-chat] #chat-message:focus {
+    border-color: var(--sft-accent);
+    box-shadow: inset 0 0 12px rgb(0 0 0 / 0.6), 0 0 8px rgb(from var(--sft-accent) r g b / 0.35);
+    outline: none;
+}
